@@ -46,7 +46,8 @@
     "IESaveDataMixin",
     "TileEntityMultiblockPartMixin",
     "MultiblockFluidWrapperMixin",
-    "BlockIETileProviderMixin"
+    "BlockIETileProviderMixin",
+    "TileEntityArcFurnaceMixin"
   ],
   "server": [],
   "client": [
