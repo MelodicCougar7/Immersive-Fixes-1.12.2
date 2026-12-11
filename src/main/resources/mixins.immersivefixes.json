@@ -45,7 +45,8 @@
     "BlockConnectorMixin",
     "IESaveDataMixin",
     "TileEntityMultiblockPartMixin",
-    "MultiblockFluidWrapperMixin"
+    "MultiblockFluidWrapperMixin",
+    "BlockIETileProviderMixin"
   ],
   "server": [],
   "client": [
