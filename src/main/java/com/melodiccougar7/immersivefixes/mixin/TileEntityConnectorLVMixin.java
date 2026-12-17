@@ -101,7 +101,7 @@ public abstract class TileEntityConnectorLVMixin extends TileEntityImmersiveConn
 
     /**
      * @author tgstyle
-     * @reason Outputs come presorted from the route cache, and the per-hop bookkeeping runs only in the real pass.
+     * @reason Outputs come presorted from the route cache, the per-hop bookkeeping runs only in the real pass, and each wire is charged the energy left after the losses up to it.
      */
     @Overwrite
     public int transferEnergy(int energy, boolean simulate, int energyType) {
@@ -149,6 +149,7 @@ public abstract class TileEntityConnectorLVMixin extends TileEntityImmersiveConn
         Map<Connection, Integer> rates = ImmersiveNetHandler.INSTANCE.getTransferedRates(world.provider.getDimension());
         Set<IImmersiveConnectable> passed = new HashSet<>();
         float intermediaryLoss = 0;
+        float wireLoss = 0;
         BlockPos lastEndPos = null;
         IImmersiveConnectable lastEnd = null;
         for(Connection sub : con.subConnections) {
@@ -156,7 +157,8 @@ public abstract class TileEntityConnectorLVMixin extends TileEntityImmersiveConn
             float baseLoss = (float)sub.cableType.getLossRatio();
             float mod = (((maxInput-tempR)/(float)maxInput)/.25f)*.1f;
             intermediaryLoss = MathHelper.clamp(intermediaryLoss+length*(baseLoss+baseLoss*mod), 0, 1);
-            rates.merge(sub, r, Integer::sum);
+            wireLoss = MathHelper.clamp(wireLoss+sub.getBaseLoss(), 0, 1);
+            rates.merge(sub, r-(int)Math.floor(r*wireLoss), Integer::sum);
             IImmersiveConnectable subStart = sub.start.equals(lastEndPos)?lastEnd: ConnectorResolveMemo.resolve(sub.start, world);
             IImmersiveConnectable subEnd = ConnectorResolveMemo.resolve(sub.end, world);
             if(subStart!=null&&passed.add(subStart)) { subStart.onEnergyPassthrough(r-r*intermediaryLoss); }

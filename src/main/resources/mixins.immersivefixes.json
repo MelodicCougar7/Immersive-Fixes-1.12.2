@@ -43,7 +43,12 @@
     "TileEntityConnectorProbeMixin",
     "TileEntityEnergyMeterMixin",
     "BlockConnectorMixin",
-    "IESaveDataMixin"
+    "IESaveDataMixin",
+    "TileEntityMultiblockPartMixin",
+    "MultiblockFluidWrapperMixin",
+    "BlockIETileProviderMixin",
+    "TileEntityArcFurnaceMixin",
+    "BlockIEBaseMixin"
   ],
   "server": [],
   "client": [
